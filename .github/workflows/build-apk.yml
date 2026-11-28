@@ -32,6 +32,14 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Fixed signing key and version number
+        run: |
+          mkdir -p ~/.android
+          cp debug.keystore ~/.android/debug.keystore
+          G=android/app/build.gradle
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"11.0\"/" "$G"
+          grep -n "versionCode\|versionName" "$G"
+
       - name: Add permissions
         run: |
           F=android/app/src/main/AndroidManifest.xml
@@ -55,5 +63,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Rider-Saathi-APK-v2
+          name: Rider-Saathi-APK-v11
           path: android/app/build/outputs/apk/debug/app-debug.apk
