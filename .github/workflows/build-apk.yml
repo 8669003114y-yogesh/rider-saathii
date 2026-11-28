@@ -27,15 +27,17 @@ jobs:
           cp icon-only.png assets/
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Add Android platform
         run: npx cap add android
 
-      - name: Add location permissions
+      - name: Add permissions
         run: |
           F=android/app/src/main/AndroidManifest.xml
-          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />#' "$F"
+          for P in ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION ACCESS_BACKGROUND_LOCATION FOREGROUND_SERVICE FOREGROUND_SERVICE_LOCATION POST_NOTIFICATIONS VIBRATE; do
+            sed -i "s#<uses-permission android:name=\"android.permission.INTERNET\" />#&\n    <uses-permission android:name=\"android.permission.$P\" />#" "$F"
+          done
           grep -n "permission" "$F"
 
       - name: Generate app icons
@@ -53,5 +55,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Rider-Saathi-APK
+          name: Rider-Saathi-APK-v2
           path: android/app/build/outputs/apk/debug/app-debug.apk
