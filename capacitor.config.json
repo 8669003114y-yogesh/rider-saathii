@@ -1,0 +1,9 @@
+{
+  "appId": "com.ridersaathi.pro",
+  "appName": "Rider Saathi",
+  "webDir": "www",
+  "backgroundColor": "#080f14",
+  "android": {
+    "allowMixedContent": false
+  }
+}
