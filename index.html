@@ -174,6 +174,69 @@ input,select{background:#09151c;border:1px solid #2b424c;border-radius:12px;min-
 .rs9-quick .btn{min-height:43px;font-size:13px}
 .rs9-kpis{gap:8px}.rs9-kpi{border-radius:13px}
 @media(max-width:390px){.rs9-earn{font-size:32px}.rs9-command{padding:15px}}
+/* ===== Rider Saathi V10 — mobile-first design layer (loads last) ===== */
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+*{-webkit-tap-highlight-color:transparent}
+button,.btn,.tab-btn,.app,.tiny,.chip{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+body{overscroll-behavior-y:none;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+/* compact header: brand left, language right */
+header{padding:calc(10px + env(safe-area-inset-top)) 14px 10px!important;border-radius:0 0 18px 18px}
+header:after{display:none}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hero,.tag{display:none!important}
+.brand{font-size:15px!important;letter-spacing:.4px!important;margin:0}
+.lang-wrap{margin:0!important;max-width:none!important;gap:6px}
+.lang-wrap label{display:none}
+.lang-wrap select{padding:7px 28px 7px 10px;font-size:13px;min-height:36px;border-radius:10px}
+/* platform chips */
+.apps{margin:10px 0 8px!important;gap:7px}
+.app{min-width:0!important;padding:9px 6px!important;font-size:13px!important;min-height:40px;border-radius:12px!important}
+body.rs10-nonCalc .apps{display:none}
+/* command card */
+.rs9-command{padding:15px!important;margin:6px 0 10px!important;border-radius:20px!important}
+.rs9-eyebrow{display:none!important}
+.rs9-top{align-items:center}
+.rs9-earn{font-size:44px!important;line-height:1.05;margin:6px 0 2px}
+.rs9-sub{font-size:12px}
+.rs9-actions{display:block!important;width:100%}
+.rs9-duty-btn{width:100%!important;min-height:66px!important;font-size:20px!important;white-space:nowrap;border-radius:18px!important;margin-top:12px!important}
+.rs9-duty-help{font-size:12px;margin-top:8px}
+.rs9-quick .btn{min-height:48px;font-size:14px}
+.card{padding:14px!important;margin:10px 0!important;border-radius:18px!important}
+input,select{min-height:48px;font-size:16px}
+.btn{min-height:48px;font-size:15px}
+.tools{gap:9px}
+.bottom-tabs{padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important}
+.tab-btn{padding:6px 2px 4px!important}
+.tab-btn small{font-size:11px!important}
+/* V10 widgets */
+.rs10-toast{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:9000;background:#10242b;border:1px solid #2bb99e;color:#eafff9;border-radius:14px;padding:12px 14px;font-size:14px;box-shadow:0 10px 30px #000a;display:none}
+.rs10-toast.show{display:block;animation:rs10in .2s ease-out}
+@keyframes rs10in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rs10-alerts{display:grid;gap:8px;margin:0 0 10px}
+.rs10-alert{display:flex;gap:10px;align-items:flex-start;background:#2a2414;border:1px solid #5c4d22;color:#f2dda4;border-radius:14px;padding:11px 12px;font-size:13px;line-height:1.45}
+.rs10-alert.info{background:#10242b;border-color:#2b6b73;color:#c9ecee}
+.rs10-alert button{margin-left:auto;border:0;background:#ffffff18;color:inherit;border-radius:9px;padding:6px 10px;font-weight:800;font-size:12px;white-space:nowrap}
+.rs10-sos{background:#4a1f26!important;color:#ffb6bd!important;border:1px solid #7a3039!important;background-image:none!important}
+.rs10-seg{display:flex;gap:6px;margin:4px 0 12px}
+.rs10-seg button{flex:1;border:1px solid var(--line);background:var(--s2,#15242d);color:var(--mut,#91a8ad);border-radius:11px;padding:10px 4px;font-weight:800;font-size:13px;min-height:42px}
+.rs10-seg button.on{background:#123d39;color:#8df6db;border-color:#35b99e}
+.rs10-bars{display:grid;gap:8px;margin:8px 0}
+.rs10-bar{display:grid;grid-template-columns:78px 1fr auto;gap:8px;align-items:center;font-size:12px;color:var(--mut,#91a8ad)}
+.rs10-bar i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,#39d9b6,#8dffe1);min-width:2px}
+.rs10-bar .track{background:#0d1b21;border-radius:6px;height:10px;overflow:hidden}
+.rs10-bar b{color:var(--ink,#eff8f7);font-size:12px;font-weight:800}
+.rs10-list .row{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:#0e1b22}
+.rs10-list .row small{display:block;color:var(--mut,#91a8ad);margin-top:2px}
+.rs10-list .row .st-ok{color:#4cc38a}.rs10-list .row .st-due{color:#ffb454}.rs10-list .row .st-over{color:#ff7884}
+.rs10-modal{position:fixed;inset:0;z-index:9500;background:#000b;display:none;align-items:flex-end;justify-content:center;padding:14px}
+.rs10-modal.show{display:flex}
+.rs10-sheet{width:min(520px,100%);background:#10242b;border:1px solid #2bb99e;border-radius:22px;padding:18px;max-height:88vh;overflow:auto;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.rs10-sheet h3{margin:0 0 4px;font-size:18px;color:#8df6db}.rs10-sheet .sub{color:#a8bfbb;font-size:13px;margin-bottom:12px}
+.rs10-sum{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rs10-sum div{background:#0d1b21;border:1px solid #294148;border-radius:12px;padding:10px;text-align:center}
+.rs10-sum b{display:block;font-size:19px;color:#eafff9}.rs10-sum span{font-size:11px;color:#91aaa7}
+@media(max-width:360px){.rs9-earn{font-size:38px!important}.rs9-duty-btn{font-size:18px!important}}
 </style></head>
 <body>
 <header><div class="head"><div class="brand">Rider Saathi Pro</div><div class="hero">KM टाका, कमाई आणि नफा बघा!</div><div class="tag">Pickup + Drop एकत्र • खर्च वजा करून निव्वळ कमाई</div><div class="lang-wrap"><label for="language">भाषा / Language</label><select id="language" onchange="setLanguage(this.value)"><option value="mr">मराठी</option><option value="en">English</option></select></div></div></header>
@@ -188,12 +251,14 @@ input,select{background:#09151c;border:1px solid #2b424c;border-radius:12px;min-
 </nav>
 
 <section class="page-panel" data-page="calculate" style="padding:0;margin:0">
+<div class="rs10-alerts" id="rs10Alerts"></div>
 <div class="rs9-command">
  <div class="rs9-top"><div><div class="rs9-eyebrow">RIDER SAATHI • COMMAND CENTER</div><div style="font-size:15px;font-weight:850;margin-top:4px">आजचा परफॉर्मन्स</div></div><span class="rs9-live" id="rs9ShiftState">● READY TO RIDE</span></div>
  <div class="rs9-earn" id="rs9Net">₹0</div><div class="rs9-sub">आजची अंदाजे निव्वळ कमाई • ऑर्डर आणि नोंदवलेल्या खर्चावर आधारित</div>
  <div class="rs9-kpis"><div class="rs9-kpi"><b id="rs9Orders">0</b><span>ऑर्डर्स</span></div><div class="rs9-kpi"><b id="rs9Km">0.0</b><span>एकूण KM</span></div><div class="rs9-kpi"><b id="rs9Hourly">₹0</b><span>नेट / तास</span></div></div>
  <div class="rs9-actions"><button class="btn rs9-duty-btn" id="rs9DutyBtn" onclick="rs9ToggleShift()">▶ START DUTY</button></div><div class="rs9-duty-help" id="rs9DutyHelp">ड्युटी सुरू करण्यासाठी एकदाच बटण दाबा. GPS परवानगी मागितल्यास Allow करा.</div><div class="rs9-quick"><button class="btn soft" onclick="switchTab('orders')">＋ ऑर्डर / खर्च</button><button class="btn soft" onclick="switchTab('insights')">▥ रिपोर्ट</button></div>
 </div>
+<div style="margin:0 0 4px"><button class="btn rs10-sos" style="width:100%" onclick="rs10OpenSos()">🆘 SOS — मदत पाठवा</button></div>
 <div class="card" style="margin-top:10px"><div class="rs9-minihead"><strong style="font-size:13px">🎯 आजचे लक्ष्य</strong><span id="rs9GoalText">₹0 / ₹1,000</span></div><div class="rs9-progress"><i id="rs9GoalBar"></i></div><div class="rs9-insight"><div class="bulb">✦</div><div><b>Rider Smart Insight</b><p id="rs9Insight">ऑर्डर्स जोडताच तुमच्या कामाच्या डेटावर आधारित सूचना येथे दिसतील.</p></div></div></div>
 </section>
 <section class="card page-panel" data-page="calculate">
@@ -258,6 +323,25 @@ input,select{background:#09151c;border:1px solid #2b424c;border-radius:12px;min-
 <label class="btn soft" style="display:block;text-align:center;cursor:pointer">Backup Restore निवडा<input id="restoreFile" type="file" accept="application/json,.json" style="display:none" onchange="restoreBackup(event)"></label><button class="btn red" onclick="resetDay()">आजचा हिशोब रीसेट</button>
 </section>
 
+<section class="card page-panel" data-page="insights" id="rs10Analytics">
+<h2>कमाईचे विश्लेषण</h2>
+<div class="rs10-seg"><button id="rs10PerWeek" onclick="rs10SetPeriod('week')">शेवटचे 7 दिवस</button><button id="rs10PerMonth" class="on" onclick="rs10SetPeriod('month')">या महिन्याचे</button></div>
+<div class="stats">
+ <div class="stat"><b id="rs10Net">₹0</b><span>निव्वळ कमाई</span></div>
+ <div class="stat"><b id="rs10Orders">0</b><span>ऑर्डर्स</span></div>
+ <div class="stat"><b id="rs10Days">0</b><span>काम केलेले दिवस</span></div>
+</div>
+<div class="v8-kpis">
+ <div class="v8-kpi"><b id="rs10PerKm">₹0</b><span>निव्वळ / KM</span></div>
+ <div class="v8-kpi"><b id="rs10PerOrder">₹0</b><span>निव्वळ / ऑर्डर</span></div>
+ <div class="v8-kpi"><b id="rs10PerDay">₹0</b><span>सरासरी / दिवस</span></div>
+ <div class="v8-kpi"><b id="rs10Fixed">₹0</b><span>ठरलेले खर्च (प्रमाणात)</span></div>
+</div>
+<p class="hint" id="rs10Proj" style="margin-top:10px"></p>
+<div id="rs10GoalWrap" style="display:none"><div class="bar"><i id="rs10GoalBar"></i></div><p class="hint" id="rs10GoalTxt"></p></div>
+<h2 style="margin-top:14px;font-size:14px">कंपनीनुसार निव्वळ कमाई</h2><div class="rs10-bars" id="rs10Plat"></div>
+<h2 style="margin-top:14px;font-size:14px" id="rs10DayTitle">वारानुसार निव्वळ कमाई</h2><div class="rs10-bars" id="rs10Wk"></div>
+</section>
 <section class="card page-panel" data-page="insights">
 <h2>कामाचे तास आणि Break Timer</h2>
 <div class="stats">
@@ -288,6 +372,36 @@ input,select{background:#09151c;border:1px solid #2b424c;border-radius:12px;min-
 <h2>कंपनीनुसार आजची तुलना</h2>
 <div class="stats" id="companyCompare"></div>
 <div id="hourCompare" class="hint" style="margin-top:12px"></div>
+</section>
+<section class="card page-panel" data-page="settings" id="rs10Maint">
+<h2>🔧 गाडी देखभाल रिमाइंडर</h2>
+<p class="hint">अॅपमध्ये नोंदवलेल्या ऑर्डर KM आणि तारखेनुसार सर्व्हिसिंगची आठवण येईल. KM किंवा दिवस — दोन्हीपैकी एक भरले तरी चालेल.</p>
+<div class="grid">
+ <div class="field full"><label>काय करायचे</label><select id="rs10MName" onchange="rs10MPreset()"><option value="ऑइल चेंज">ऑइल चेंज</option><option value="जनरल सर्व्हिस">जनरल सर्व्हिस</option><option value="चेन साफ / ऑइलिंग">चेन साफ / ऑइलिंग</option><option value="टायर तपासणी">टायर तपासणी</option><option value="इन्शुरन्स रिन्यूअल">इन्शुरन्स रिन्यूअल</option><option value="PUC">PUC</option></select></div>
+ <div class="field"><label>दर किती KM</label><input id="rs10MKm" type="number" min="0" inputmode="numeric" value="2000"></div>
+ <div class="field"><label>किंवा दर किती दिवस</label><input id="rs10MDays" type="number" min="0" inputmode="numeric" value="90"></div>
+ <div class="field full"><label>शेवटचे केल्याची तारीख</label><input id="rs10MDate" type="date"></div>
+</div>
+<button class="btn soft" onclick="rs10AddMaint()">＋ रिमाइंडर जोडा</button>
+<div class="rs10-list" id="rs10MList"></div>
+</section>
+<section class="card page-panel" data-page="settings" id="rs10FixedCard">
+<h2>📅 ठरलेले मासिक खर्च</h2>
+<p class="hint">गाडीचा हप्ता, मोबाईल रिचार्ज, इन्शुरन्स यांसारखे दर महिन्याचे खर्च. विश्लेषणात ते दिवसांच्या प्रमाणात वजा होतील.</p>
+<div class="grid"><div class="field"><label>नाव</label><input id="rs10FName" type="text" maxlength="30" placeholder="उदा. गाडी हप्ता"></div><div class="field"><label>रक्कम ₹ / महिना</label><input id="rs10FAmt" type="number" min="0" inputmode="decimal"></div></div>
+<button class="btn soft" onclick="rs10AddFixed()">＋ खर्च जोडा</button>
+<div class="rs10-list" id="rs10FList"></div>
+<div class="field" style="margin-top:12px"><label>मासिक निव्वळ बचत/कमाईचे लक्ष्य ₹</label><input id="rs10SaveGoal" type="number" min="0" inputmode="numeric" onchange="rs10SaveGoalSet()" placeholder="उदा. 20000"></div>
+</section>
+<section class="card page-panel" data-page="settings" id="rs10Safety">
+<h2>🆘 SOS आणि Break सूचना</h2>
+<div class="grid">
+ <div class="field"><label>आणीबाणी संपर्काचे नाव</label><input id="rs10SosName" type="text" maxlength="40" placeholder="उदा. घरचे"></div>
+ <div class="field"><label>मोबाईल नंबर</label><input id="rs10SosPhone" type="tel" inputmode="tel" maxlength="16" placeholder="उदा. 98XXXXXXXX"></div>
+ <div class="field full"><label>सलग किती तासांनी Break ची आठवण (0 = बंद)</label><input id="rs10BreakH" type="number" min="0" max="12" step="0.5" inputmode="decimal"></div>
+</div>
+<button class="btn soft" onclick="rs10SaveSafety()">सेव्ह करा</button>
+<p class="hint">SOS दाबल्यावर तुमचे लोकेशन असलेला मेसेज तुम्ही निवडलेल्या अॅपमधून (WhatsApp / SMS) पाठवता येतो.</p>
 </section>
 <section class="card page-panel" data-page="settings"> <h2>Backup / Restore</h2> <p class="hint">तुमचा डेटा फक्त या फोनमध्ये साठवला जातो. आठवड्यातून एकदा Backup घ्या आणि ती .json फाईल WhatsApp किंवा Google Drive मध्ये ठेवा. फोन बदलला किंवा डेटा गेला तर Restore मधून परत टाका.</p> <button class="btn soft" onclick="downloadBackup()">Backup घ्या</button> <label class="btn soft" style="display:block;text-align:center;cursor:pointer;margin-top:8px">Backup Restore निवडा<input id="restoreFile2" type="file" accept="application/json,.json" style="display:none" onchange="restoreBackup(event)"></label> </section>
 <section class="card page-panel" data-page="settings">
@@ -326,6 +440,8 @@ input,select{background:#09151c;border:1px solid #2b424c;border-radius:12px;min-
 </section>
 <footer>Rider Saathi Pro • Simple Rider Edition • अधिकृत Swiggy / Zomato / Shadowfax ॲप नाही. अंदाज प्रत्यक्ष पेमेंटची हमी देत नाही.</footer>
 </main>
+<div class="rs10-toast" id="rs10Toast" role="status" aria-live="polite"></div>
+<div class="rs10-modal" id="rs10Modal"><div class="rs10-sheet" id="rs10Sheet"></div></div>
 <div id="rsAuthOverlay" role="dialog" aria-modal="true" aria-labelledby="rsAuthTitle">
  <div id="rsAuthCard"><div style="font-size:12px;letter-spacing:2px;color:#8df6db;font-weight:900">RIDER SAATHI PRO • V9</div>
  <h2 id="rsAuthTitle">रायडर PIN लॉक</h2><p id="rsAuthDesc">तुमचा स्थानिक डेटा सुरक्षित ठेवण्यासाठी PIN सेट करा.</p>
@@ -342,7 +458,7 @@ const translations={
 };
 let currentLang='mr';
 const originalText=new WeakMap();
-function setLanguage(lang){currentLang=translations[lang]?lang:'mr';document.documentElement.lang=currentLang;document.querySelectorAll('body *').forEach(el=>{if(el.children.length===0&&el.textContent.trim()){if(!originalText.has(el))originalText.set(el,el.textContent);const base=originalText.get(el).trim();el.textContent=translations[currentLang][base]||base;}});const langSelect=document.getElementById('language');if(langSelect)langSelect.value=currentLang;render();calc();}
+function setLanguage(lang){currentLang=translations[lang]?lang:'mr';document.documentElement.lang=currentLang;const tr=translations[currentLang]||{};const known=b=>!!(translations.hi[b]||translations.en[b]);document.querySelectorAll('body *').forEach(el=>{if(el.children.length!==0||!el.textContent.trim()||['SCRIPT','STYLE','OPTION'].includes(el.tagName)&&false)return;const cur=el.textContent.trim();if(!originalText.has(el)){if(!known(cur))return;originalText.set(el,el.textContent)}const base=originalText.get(el).trim();el.textContent=tr[base]||base;});const langSelect=document.getElementById('language');if(langSelect)langSelect.value=currentLang;render();calc();}
 
 const $=id=>document.getElementById(id);
 const numeric=id=>{const el=$(id),v=Number(el.value),max=el.max!==''?Number(el.max):Infinity;return Number.isFinite(v)&&v>0?Math.min(v,Number.isFinite(max)?max:Infinity):0};
@@ -470,7 +586,7 @@ function updateTimers(){
  const now=Date.now(),work=workElapsed+(workStartedAt?now-workStartedAt:0),brk=breakElapsed+(breakStartedAt?now-breakStartedAt:0);
  if($('workClock'))$('workClock').textContent=fmtTime(work);if($('breakClock'))$('breakClock').textContent=fmtTime(brk);
  const hours=work/3600000,net=orders.reduce((a,o)=>a+Number(o.net||0),0)-numeric('otherCost')+bonuses.reduce((a,b)=>a+Number(b.amount||0),0);
- if($('hourlyNet'))$('hourlyNet').textContent=rupees(hours>0?net/hours:0);
+ if($('hourlyNet'))$('hourlyNet').textContent=hours>=0.1?rupees(net/hours):'—';
 }
 function startWork(){if(workStartedAt)return alert('कामाचा टाइमर आधीच सुरू आहे.');workStartedAt=Date.now();if($('timerStatus'))$('timerStatus').textContent='कामाचा टाइमर सुरू आहे.';persist();updateTimers()}
 function startBreak(){if(!workStartedAt)return alert('आधी काम सुरू करा.');if(breakStartedAt)return alert('ब्रेक आधीच सुरू आहे.');workElapsed+=Date.now()-workStartedAt;workStartedAt=0;breakStartedAt=Date.now();if($('timerStatus'))$('timerStatus').textContent='ब्रेक सुरू आहे.';persist();updateTimers()}
@@ -601,7 +717,7 @@ function rs9Refresh(){
  const hours=(typeof workStartedAt!=='undefined'&&workStartedAt?Math.max(0,(Date.now()-workStartedAt+(workElapsed||0))/3600000):0);
  const hourly=hours>0?net/hours:0;
  const put=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
- put('rs9Net',rupees(net));put('rs9Orders',String(ord.length));put('rs9Km',km.toFixed(1));put('rs9Hourly',rupees(hourly));
+ put('rs9Net',rupees(net));put('rs9Orders',String(ord.length));put('rs9Km',km.toFixed(1));put('rs9Hourly',hours>=0.1?rupees(hourly):'—');
  const goal=Math.max(0,numeric('goal')||1000),pct=goal?Math.min(100,Math.max(0,net/goal*100)):0;
  put('rs9GoalText',rupees(net)+' / '+rupees(goal));const bar=document.getElementById('rs9GoalBar');if(bar)bar.style.width=pct+'%';
  const state=document.getElementById('rs9ShiftState');if(state){const active=!!(typeof workStartedAt!=='undefined'&&workStartedAt);state.textContent=active?'● SHIFT ACTIVE':'● READY TO RIDE';state.style.color=active?'#a4ffe3':'#b9d9d4'}
@@ -616,5 +732,265 @@ if(rs9OrigRender){render=function(){rs9OrigRender();try{rs9Refresh()}catch(e){}}
 document.addEventListener('input',e=>{if(['goal','otherCost'].includes(e.target?.id))rs9Refresh()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)rs9Refresh()});
 setInterval(()=>{try{rs9Refresh()}catch(e){}},15000);
+
+</script>
+<script>
+/* ===== Rider Saathi V10 — features, fixes ===== */
+(function(){
+'use strict';
+const K='rsV10',DAY=86400000;
+const DEF={breakHours:4,sosName:'',sosPhone:'',maint:[],fixed:[],saveGoal:0,lastBackupAt:0,notified:{},lastBreakNotify:0,period:'month'};
+let S=Object.assign({},DEF,safeLoad(K,{}));
+['maint','fixed'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.notified||typeof S.notified!=='object')S.notified={};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());
+const num=v=>{const n=Number(v);return Number.isFinite(n)&&n>0?n:0};
+const el=id=>document.getElementById(id);
+const setT=(id,t)=>{const e=el(id);if(e)e.textContent=t};
+const P=()=>(window.Capacitor&&window.Capacitor.Plugins)||{};
+const dkey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const WD=['रवि','सोम','मंगळ','बुध','गुरु','शुक्र','शनि'];
+
+/* ---------- toast / modal / notifications ---------- */
+let toastT=0;
+function toast(msg,ms){const t=el('rs10Toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms||4500)}
+function openSheet(html){el('rs10Sheet').innerHTML=html;el('rs10Modal').classList.add('show')}
+function closeSheet(){el('rs10Modal').classList.remove('show')}
+window.rs10CloseSheet=closeSheet;
+el('rs10Modal')&&el('rs10Modal').addEventListener('click',e=>{if(e.target.id==='rs10Modal')closeSheet()});
+async function notify(title,body){
+ toast(title+' — '+body,6000);
+ try{
+  const LN=P().LocalNotifications;
+  if(isNative&&LN){const pr=await LN.checkPermissions();if(pr.display==='granted')await LN.schedule({notifications:[{id:Math.floor(Math.random()*2e9),title,body,schedule:{at:new Date(Date.now()+500)}}]});return}
+  if('Notification' in window&&Notification.permission==='granted')new Notification(title,{body});
+ }catch(e){console.warn('notify failed',e)}
+ try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+}
+const origEnable=window.enableTargetAlert;
+window.enableTargetAlert=async function(){
+ const LN=P().LocalNotifications;
+ if(isNative&&LN){try{const r=await LN.requestPermissions();alert(r.display==='granted'?'सूचना सुरू झाल्या!':'सूचना परवानगी मिळाली नाही. फोनच्या सेटिंगमधून परवानगी द्या.')}catch(e){alert('सूचना सुरू करता आल्या नाहीत: '+e.message)}return}
+ return origEnable&&origEnable.apply(this,arguments);
+};
+window.checkTarget=function(net){const goal=numeric('goal');if(goal>0&&net>=goal&&!targetAlertSent){targetAlertSent=true;persist();notify('लक्ष्य पूर्ण! 🎯','आजचे कमाईचे लक्ष्य पूर्ण झाले. छान काम!')}};
+
+/* ---------- bug fixes ---------- */
+// auto-backup snapshots were copied on every save; keep at most 3, at most one per 6 hours
+window.rsKeepAutoBackup=function(){try{const list=safeLoad(RS_BACKUPS_KEY,[]);const last=list[0]&&Date.parse(list[0].savedAt)||0;if(Date.now()-last<6*3600*1000)return;list.unshift(rsBackupSnapshot());localStorage.setItem(RS_BACKUPS_KEY,JSON.stringify(list.slice(0,3)))}catch(e){console.warn('Auto backup skipped',e)}};
+// START DUTY while on a break used to run two timers at once
+const prevStartWork=window.startWork;
+window.startWork=function(){if(breakStartedAt){endBreak();return}return prevStartWork.apply(this,arguments)};
+
+/* ---------- background GPS (native foreground service) ---------- */
+let bgPlugin=null,bgId=null,bgBusy=false;
+function getBG(){if(!isNative||!window.Capacitor||!window.Capacitor.registerPlugin)return null;if(!bgPlugin){try{bgPlugin=window.Capacitor.registerPlugin('BackgroundGeolocation')}catch(e){bgPlugin=null}}return bgPlugin}
+function onPos(loc){
+ const lat=Number(loc.latitude),lon=Number(loc.longitude),acc=Number(loc.accuracy)||999;
+ if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return;
+ if(acc>50){setT('gpsStatus','GPS अचूकता कमी ('+Math.round(acc)+'m); चांगल्या सिग्नलची प्रतीक्षा');return}
+ const ts=Number(loc.time)||Date.now(),p={lat,lon,timestamp:ts,accuracy:acc};
+ if(gpsLast){
+  const rad=x=>x*Math.PI/180,dl=rad(p.lat-gpsLast.lat),dn=rad(p.lon-gpsLast.lon),a=Math.sin(dl/2)**2+Math.cos(rad(gpsLast.lat))*Math.cos(rad(p.lat))*Math.sin(dn/2)**2,dist=6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a)),sec=Math.max(.5,(p.timestamp-gpsLast.timestamp)/1000),speed=dist/(sec/3600),noise=(acc+(gpsLast.accuracy||acc))/2000;
+  if(dist>noise&&speed<120&&dist<3){gpsKm+=Math.max(0,dist-noise*.35);rsGpsSamples++}
+ }
+ gpsLast=p;
+ setT('gpsStatus','GPS चालू (बॅकग्राउंड) • '+gpsKm.toFixed(2)+' KM • ±'+Math.round(acc)+'m');
+ setT('gpsCoords','Lat '+lat.toFixed(5)+' • Lon '+lon.toFixed(5)+' • स्वीकारलेले पॉइंट '+rsGpsSamples);
+ try{localStorage.setItem('rsGpsKmV10',JSON.stringify({d:localDateKey(),km:gpsKm}))}catch(e){}
+}
+async function startBg(){
+ const bg=getBG();
+ bgId=await bg.addWatcher({backgroundTitle:'Rider Saathi — ड्युटी सुरू',backgroundMessage:'अंतर मोजले जात आहे. थांबवण्यासाठी अॅपमध्ये END DUTY दाबा.',requestPermissions:true,stale:false,distanceFilter:10},(loc,err)=>{
+  if(err){if(err.code==='NOT_AUTHORIZED'){setT('gpsStatus','GPS त्रुटी: लोकेशन परवानगी नाही.');if(confirm('सतत GPS साठी लोकेशन परवानगी "नेहमी / Allow all the time" लागते. सेटिंग उघडायची?'))bg.openSettings()}else setT('gpsStatus','GPS त्रुटी: '+(err.message||err.code));return}
+  if(loc)onPos(loc);
+ });
+ setT('gpsStatus','GPS सुरू • बॅकग्राउंड ट्रॅकिंग चालू');
+}
+const prevStartGPS=window.startGPS,prevStopGPS=window.stopGPS;
+window.startGPS=function(){
+ if(getBG()){if(bgId!==null||bgBusy)return;bgBusy=true;setT('gpsStatus','GPS सुरू होत आहे…');startBg().catch(e=>setT('gpsStatus','GPS सुरू करता आला नाही: '+(e&&e.message||e))).finally(()=>{bgBusy=false});try{rsWakeOn()}catch(e){}return}
+ return prevStartGPS.apply(this,arguments);
+};
+window.stopGPS=function(){
+ if(getBG()){const id=bgId;bgId=null;if(id!==null)Promise.resolve(getBG().removeWatcher({id})).catch(()=>{});try{rsWakeOff()}catch(e){}gpsLast=null;setT('gpsStatus','GPS थांबवले • '+gpsKm.toFixed(2)+' KM');return}
+ return prevStopGPS.apply(this,arguments);
+};
+// restore today's GPS km after the app was killed/restarted
+try{const g=safeLoad('rsGpsKmV10',null);if(g&&g.d===localDateKey()&&Number(g.km)>0&&gpsKm===0){gpsKm=Number(g.km);setT('gpsStatus','GPS बंद आहे • '+gpsKm.toFixed(2)+' KM')}}catch(e){}
+const prevClearGPS=window.clearGPS;window.clearGPS=function(){prevClearGPS.apply(this,arguments);try{localStorage.removeItem('rsGpsKmV10')}catch(e){}};
+
+/* ---------- duty summary ---------- */
+function summary(){
+ const d=todayTotals(),now=Date.now(),ms=workElapsed+(workStartedAt?now-workStartedAt:0)+0,h=ms/3600000;
+ return{d,h,perH:h>=0.1?d.net/h:0,gps:gpsKm};
+}
+function showSummary(s){
+ const d=s.d,hh=Math.floor(s.h),mm=Math.round((s.h-hh)*60);
+ openSheet(`<h3>ड्युटी संपली ✅</h3><div class="sub">आजचा सारांश</div>
+ <div class="rs10-sum"><div><b>${rupees(d.net)}</b><span>निव्वळ कमाई</span></div><div><b>${d.count}</b><span>ऑर्डर्स</span></div><div><b>${d.km.toFixed(1)} KM</b><span>ऑर्डर अंतर</span></div><div><b>${hh}ता ${mm}मि</b><span>कामाचा वेळ</span></div><div><b>${s.h>=0.1?rupees(s.perH):'—'}</b><span>निव्वळ / तास</span></div><div><b>${s.gps.toFixed(1)} KM</b><span>GPS अंतर</span></div></div>
+ <button class="btn" style="margin-top:12px" onclick="rs10CloseSheet();shareTodayReport()">रिपोर्ट शेअर करा</button><button class="btn soft" onclick="rs10CloseSheet()">बंद करा</button>`);
+}
+const prevStopShift=window.rs9StopShift;
+window.rs9StopShift=function(){const was=!!workStartedAt||!!breakStartedAt;const snap=was?summary():null;prevStopShift.apply(this,arguments);if(was&&snap)showSummary(snap)};
+
+/* ---------- analytics ---------- */
+function range(period){
+ const now=new Date(),today=dkey(now);let from,days;
+ if(period==='week'){const f=new Date(now);f.setDate(f.getDate()-6);from=dkey(f);days=7}
+ else{from=today.slice(0,8)+'01';days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()}
+ return{from,to:today,days,elapsed:period==='week'?7:now.getDate()};
+}
+function analyze(period){
+ const r=range(period),inR=x=>x&&x.date>=r.from&&x.date<=r.to;
+ const recs=monthlyRecords.filter(inR),bon=monthlyBonuses.filter(inR),exp=monthlyExpenses.filter(inR);
+ const orderNet=recs.reduce((a,o)=>a+Number(o.net||0),0),bonus=bon.reduce((a,b)=>a+Number(b.amount||0),0),spend=exp.reduce((a,e)=>a+Number(e.amount||0),0);
+ const fixedMonthly=S.fixed.reduce((a,f)=>a+Number(f.amount||0),0),dim=new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate();
+ const fixed=fixedMonthly*r.elapsed/dim;
+ const net=orderNet+bonus-spend-fixed,km=recs.reduce((a,o)=>a+Number(o.km||0),0),dayset=new Set(recs.map(o=>o.date));
+ const plat={swiggy:0,zomato:0,shadowfax:0};recs.forEach(o=>{if(o.app in plat)plat[o.app]+=Number(o.net||0)});
+ const byDate={};recs.forEach(o=>{byDate[o.date]=(byDate[o.date]||0)+Number(o.net||0)});bon.forEach(b=>{byDate[b.date]=(byDate[b.date]||0)+Number(b.amount||0)});
+ return{r,net,orders:recs.length,km,activeDays:dayset.size,plat,byDate,fixed,spend,bonus,orderNet};
+}
+function bars(id,rows,fmt){
+ const e=el(id);if(!e)return;const max=Math.max(1,...rows.map(x=>Math.abs(x.v)));
+ e.innerHTML=rows.map(x=>`<div class="rs10-bar"><span>${esc(x.l)}</span><div class="track"><i style="width:${Math.max(2,Math.abs(x.v)/max*100)}%"></i></div><b>${esc(fmt(x.v))}</b></div>`).join('')||'<p class="hint">अजून नोंदी नाहीत.</p>';
+}
+const R0=n=>'₹'+Math.round(Number(n)||0).toLocaleString('en-IN');
+function renderAnalytics(){
+ if(!el('rs10Net'))return;
+ const per=S.period==='week'?'week':'month',a=analyze(per);
+ el('rs10PerWeek').classList.toggle('on',per==='week');el('rs10PerMonth').classList.toggle('on',per==='month');
+ setT('rs10Net',R0(a.net));setT('rs10Orders',String(a.orders));setT('rs10Days',String(a.activeDays));
+ setT('rs10PerKm',a.km>0?rupees(a.net/a.km):'₹0');setT('rs10PerOrder',a.orders?R0(a.net/a.orders):'₹0');setT('rs10PerDay',a.activeDays?R0(a.net/a.activeDays):'₹0');setT('rs10Fixed',R0(a.fixed));
+ let proj='';
+ if(per==='month'&&a.r.elapsed>=3&&a.activeDays>0){const p=a.net/a.r.elapsed*a.r.days;proj=`या गतीने महिन्याअखेर अंदाजे निव्वळ ${R0(p)} (आतापर्यंत ${a.r.elapsed} दिवसांच्या सरासरीवरून — फक्त अंदाज).`}
+ else if(!a.orders)proj='या कालावधीत अजून ऑर्डर नोंदी नाहीत.';
+ setT('rs10Proj',proj);
+ const gw=el('rs10GoalWrap');if(per==='month'&&S.saveGoal>0){gw.style.display='block';const pc=Math.max(0,Math.min(100,a.net/S.saveGoal*100));el('rs10GoalBar').style.width=pc+'%';setT('rs10GoalTxt',`मासिक लक्ष्य ${R0(S.saveGoal)} पैकी ${pc.toFixed(0)}% पूर्ण • ${R0(Math.max(0,S.saveGoal-a.net))} बाकी`)}else gw.style.display='none';
+ bars('rs10Plat',[{l:'Swiggy',v:a.plat.swiggy},{l:'Zomato',v:a.plat.zomato},{l:'Shadowfax',v:a.plat.shadowfax}],R0);
+ if(per==='week'){
+  setT('rs10DayTitle','दिवसानुसार निव्वळ कमाई');const rows=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);rows.push({l:WD[d.getDay()]+' '+k.slice(8),v:a.byDate[k]||0})}bars('rs10Wk',rows,R0);
+ }else{
+  setT('rs10DayTitle','वारानुसार निव्वळ कमाई (एकूण)');const sum=Array(7).fill(0);Object.keys(a.byDate).forEach(k=>{const d=new Date(k+'T12:00:00');sum[d.getDay()]+=a.byDate[k]});bars('rs10Wk',[1,2,3,4,5,6,0].map(i=>({l:WD[i],v:sum[i]})),R0);
+ }
+}
+window.rs10SetPeriod=function(p){S.period=p==='week'?'week':'month';save();renderAnalytics()};
+
+/* ---------- maintenance ---------- */
+const PRESET={'ऑइल चेंज':[2000,90],'जनरल सर्व्हिस':[3000,180],'चेन साफ / ऑइलिंग':[500,30],'टायर तपासणी':[5000,180],'इन्शुरन्स रिन्यूअल':[0,365],'PUC':[0,180]};
+window.rs10MPreset=function(){const p=PRESET[el('rs10MName').value];if(p){el('rs10MKm').value=p[0];el('rs10MDays').value=p[1]}};
+function maintStatus(m){
+ const kmSince=monthlyRecords.filter(o=>o.date>=m.last).reduce((a,o)=>a+Number(o.km||0),0);
+ const days=Math.max(0,Math.floor((Date.now()-new Date(m.last+'T00:00:00').getTime())/DAY));
+ const ratios=[];if(m.km>0)ratios.push(kmSince/m.km);if(m.days>0)ratios.push(days/m.days);
+ const r=ratios.length?Math.max(...ratios):0;
+ return{kmSince,days,r,level:r>=1?'over':r>=.9?'due':'ok'};
+}
+window.rs10AddMaint=function(){
+ const name=el('rs10MName').value,km=num(el('rs10MKm').value),days=num(el('rs10MDays').value),last=el('rs10MDate').value||localDateKey();
+ if(!km&&!days){alert('किमान KM किंवा दिवस यापैकी एक भरा.');return}
+ if(S.maint.length>=20){alert('जास्तीत जास्त 20 रिमाइंडर ठेवता येतात.');return}
+ S.maint.push({id:uid(),name,km,days,last});save();renderMaint();renderAlerts();toast('रिमाइंडर जोडला.');
+};
+window.rs10DoneMaint=function(id){const m=S.maint.find(x=>x.id===id);if(!m)return;m.last=localDateKey();delete S.notified[id];save();renderMaint();renderAlerts();toast(m.name+' — आजची तारीख नोंदवली.')};
+window.rs10DelMaint=function(id){if(!confirm('हा रिमाइंडर हटवायचा?'))return;S.maint=S.maint.filter(x=>x.id!==id);save();renderMaint();renderAlerts()};
+function renderMaint(){
+ const box=el('rs10MList');if(!box)return;
+ box.innerHTML=S.maint.map(m=>{const s=maintStatus(m),cls=s.level==='over'?'st-over':s.level==='due'?'st-due':'st-ok',txt=s.level==='over'?'वेळ झाली':s.level==='due'?'लवकरच':'ठीक';
+  const parts=[];if(m.km>0)parts.push(`${Math.round(s.kmSince)} / ${m.km} KM`);if(m.days>0)parts.push(`${s.days} / ${m.days} दिवस`);
+  return `<div class="row"><div><b>${esc(m.name)}</b> <span class="${cls}">● ${txt}</span><small>${esc(parts.join(' • '))} • शेवटचे: ${esc(m.last)}</small></div><div style="display:flex;gap:6px"><button class="tiny" onclick="rs10DoneMaint('${esc(m.id)}')">झाले</button><button class="tiny" onclick="rs10DelMaint('${esc(m.id)}')">✕</button></div></div>`}).join('')||'<p class="hint" style="margin-top:8px">अजून रिमाइंडर नाहीत.</p>';
+}
+
+/* ---------- fixed monthly costs ---------- */
+window.rs10AddFixed=function(){const name=el('rs10FName').value.trim().slice(0,30),amt=num(el('rs10FAmt').value);if(!name||!amt){alert('नाव आणि रक्कम भरा.');return}if(S.fixed.length>=20)return alert('जास्तीत जास्त 20 खर्च ठेवता येतात.');S.fixed.push({id:uid(),name,amount:amt});el('rs10FName').value='';el('rs10FAmt').value='';save();renderFixed();renderAnalytics()};
+window.rs10DelFixed=function(id){if(!confirm('हा खर्च हटवायचा?'))return;S.fixed=S.fixed.filter(x=>x.id!==id);save();renderFixed();renderAnalytics()};
+window.rs10SaveGoalSet=function(){S.saveGoal=num(el('rs10SaveGoal').value);save();renderAnalytics()};
+function renderFixed(){const box=el('rs10FList');if(!box)return;const tot=S.fixed.reduce((a,f)=>a+f.amount,0);box.innerHTML=S.fixed.map(f=>`<div class="row"><div><b>${esc(f.name)}</b><small>${R0(f.amount)} / महिना</small></div><button class="tiny" onclick="rs10DelFixed('${esc(f.id)}')">✕</button></div>`).join('')+(S.fixed.length?`<p class="hint" style="margin-top:8px">एकूण ठरलेले खर्च: ${R0(tot)} / महिना</p>`:'<p class="hint" style="margin-top:8px">अजून खर्च जोडलेले नाहीत.</p>')}
+
+/* ---------- SOS ---------- */
+window.rs10SaveSafety=function(){S.sosName=el('rs10SosName').value.trim().slice(0,40);S.sosPhone=el('rs10SosPhone').value.replace(/[^\d+]/g,'').slice(0,16);const h=Number(el('rs10BreakH').value);S.breakHours=Number.isFinite(h)&&h>=0&&h<=12?h:4;save();toast('सेव्ह झाले.')};
+function getLoc(){
+ return new Promise(res=>{
+  if(gpsLast&&Date.now()-gpsLast.timestamp<120000)return res({lat:gpsLast.lat,lon:gpsLast.lon});
+  if(!navigator.geolocation)return res(null);
+  navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude}),()=>res(null),{enableHighAccuracy:true,timeout:9000,maximumAge:30000});
+ });
+}
+let sosMsg='';
+window.rs10OpenSos=async function(){
+ openSheet('<h3>🆘 SOS</h3><div class="sub">लोकेशन शोधत आहे…</div>');
+ const loc=await getLoc();
+ sosMsg='🆘 मला मदत हवी आहे! '+(loc?'माझे लोकेशन: https://maps.google.com/?q='+loc.lat.toFixed(6)+','+loc.lon.toFixed(6):'(लोकेशन मिळाले नाही)')+' — Rider Saathi';
+ const phone=S.sosPhone;
+ openSheet(`<h3>🆘 SOS</h3><div class="sub">${loc?'लोकेशन मिळाले. खालील मेसेज पाठवता येईल:':'लोकेशन मिळाले नाही — तरीही मेसेज पाठवता येईल.'}</div><div class="hint" style="word-break:break-all;margin-bottom:10px">${esc(sosMsg)}</div>
+ <button class="btn" onclick="rs10SosShare()">मेसेज पाठवा (WhatsApp / इतर)</button>
+ ${phone?`<button class="btn soft" onclick="rs10SosSms()">${esc(S.sosName||'संपर्क')} ला SMS</button><button class="btn soft" onclick="rs10SosCall()">📞 ${esc(S.sosName||'संपर्क')} ला कॉल</button>`:'<p class="hint">सेटिंगमध्ये आणीबाणी संपर्क नंबर टाकल्यास थेट SMS/कॉल बटण दिसेल.</p>'}
+ <button class="btn soft" onclick="rs10CloseSheet()">रद्द करा</button>`);
+};
+window.rs10SosShare=async function(){try{const Sh=P().Share;if(isNative&&Sh)await Sh.share({title:'SOS',text:sosMsg,dialogTitle:'SOS कोणाला पाठवायचा?'});else if(navigator.share)await navigator.share({text:sosMsg});else window.open('https://wa.me/?text='+encodeURIComponent(sosMsg),'_blank','noopener')}catch(e){}};
+window.rs10SosSms=function(){location.href='sms:'+S.sosPhone+'?body='+encodeURIComponent(sosMsg)};
+window.rs10SosCall=function(){location.href='tel:'+S.sosPhone};
+
+/* ---------- home alerts ---------- */
+function renderAlerts(){
+ const box=el('rs10Alerts');if(!box)return;const out=[];
+ S.maint.forEach(m=>{const s=maintStatus(m);if(s.level!=='ok')out.push(`<div class="rs10-alert"><span>🔧</span><div><b>${esc(m.name)}</b> — ${s.level==='over'?'वेळ झाली आहे':'लवकरच करायचे आहे'}</div><button onclick="rs10DoneMaint('${esc(m.id)}')">झाले</button></div>`)});
+ const age=Date.now()-(S.lastBackupAt||0);
+ if(monthlyRecords.length>=5&&age>7*DAY)out.push(`<div class="rs10-alert info"><span>💾</span><div>${S.lastBackupAt?'शेवटचा Backup 7 दिवसांपूर्वी घेतला.':'अजून Backup घेतलेला नाही.'} डेटा सुरक्षित ठेवा.</div><button onclick="downloadBackup()">Backup</button></div>`);
+ box.innerHTML=out.slice(0,3).join('');
+}
+function checkReminders(){
+ const t=localDateKey();
+ S.maint.forEach(m=>{const s=maintStatus(m);if(s.level!=='ok'&&S.notified[m.id]!==t){S.notified[m.id]=t;save();notify('गाडी देखभाल 🔧',m.name+(s.level==='over'?' — वेळ झाली आहे.':' — लवकरच करायचे आहे.'))}});
+ if(S.breakHours>0&&workStartedAt){const run=Date.now()-workStartedAt;if(run>=S.breakHours*3600000&&Date.now()-S.lastBreakNotify>2*3600000){S.lastBreakNotify=Date.now();save();notify('Break घ्या ☕','सलग '+Math.floor(run/3600000)+' तास काम झाले. थोडी विश्रांती आणि पाणी घ्या.')}}
+}
+
+/* ---------- backup includes V10 data ---------- */
+window.downloadBackup=function(){
+ S.lastBackupAt=Date.now();save();
+ const data={appVersion:10,createdAt:new Date().toISOString(),rsData:safeLoad('rsData',{}),rsRates:safeLoad('rsRates',{}),rsDark:safeLoad('rsDark','0'),rsV10:S};
+ downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'rider-saathi-backup-'+localDateKey()+'.json');
+ renderAlerts();
+};
+let pendingV10=null,restoring=false;
+const origSet=Storage.prototype.setItem;
+Storage.prototype.setItem=function(k,v){origSet.call(this,k,v);if(restoring&&k==='rsData'&&pendingV10){try{origSet.call(this,K,JSON.stringify(pendingV10))}catch(e){}restoring=false;pendingV10=null}};
+const origRestore=window.restoreBackup;
+window.restoreBackup=function(ev){
+ const f=ev.target.files&&ev.target.files[0];pendingV10=null;restoring=false;
+ if(f&&f.size<5*1024*1024){const r=new FileReader();r.onload=()=>{try{const b=JSON.parse(r.result);if(b&&b.rsV10&&typeof b.rsV10==='object'&&!Array.isArray(b.rsV10)){pendingV10=b.rsV10;restoring=true;setTimeout(()=>{restoring=false},120000)}}catch(e){}};r.readAsText(f)}
+ return origRestore.apply(this,arguments);
+};
+
+/* ---------- assistant: English/Hindi + new topics ---------- */
+const origReply=window.assistantReply;
+function periodReply(per,label){const a=analyze(per);return `${label}: ${a.orders} ऑर्डर्स • ${a.activeDays} दिवस काम • निव्वळ ${R0(a.net)} (ठरलेले खर्च ${R0(a.fixed)} वजा) • ${a.km.toFixed(1)} KM`+(a.km>0?` • ${rupees(a.net/a.km)}/KM`:'')}
+window.assistantReply=function(q){
+ let t=String(q).toLowerCase();
+ if(/week|आठवड|साप्ताह|हफ्त|हफ़्त/.test(t))return periodReply('week','शेवटचे 7 दिवस');
+ if(/service|maint|सर्व्हिस|सर्विस|देखभाल|ऑइल|oil/.test(t))return S.maint.length?S.maint.map(m=>{const s=maintStatus(m);return `${m.name}: ${s.level==='over'?'वेळ झाली':s.level==='due'?'लवकरच':'ठीक'} (${Math.round(s.kmSince)} KM, ${s.days} दिवस)`}).join('\n'):'देखभाल रिमाइंडर अजून जोडलेले नाहीत. सेटिंगमध्ये जोडा.';
+ if(/goal|target|लक्ष्य|टार्गेट/.test(t)){const d=todayTotals(),g=numeric('goal');return g?`आजचे लक्ष्य ${rupees(g)}. आतापर्यंत ${rupees(d.net)} (${Math.max(0,Math.min(100,d.net/g*100)).toFixed(0)}%). ${d.net>=g?'लक्ष्य पूर्ण!':'अजून '+rupees(g-d.net)+' बाकी.'}`:'आजचे लक्ष्य सेट केलेले नाही.'}
+ if(/hour|तास|घंट|घण्ट/.test(t)){const s=summary();return `आज कामाचा वेळ ${s.h.toFixed(1)} तास • निव्वळ ${rupees(s.d.net)} • ${rupees(s.perH)} प्रति तास.`}
+ t=t.replace(/earn|kamai|income|salary|पैसे|आय\b/g,'कमाई').replace(/profit|मुनाफ[ाा़]?|मुनाफ़ा|नफ़ा|लाभ/g,'नफा').replace(/distance|दूरी|kilomet\w*/g,'अंतर').replace(/compar\w*/g,'तुलना').replace(/month\w*|महीन\w*/g,'मासिक').replace(/petrol|fuel|ईंधन/g,'पेट्रोल').replace(/orders?\b/g,'ऑर्डर');
+ return origReply.call(this,t);
+};
+
+/* ---------- tabs / render hooks ---------- */
+const prevSwitch=window.switchTab;
+window.switchTab=function(t){prevSwitch.apply(this,arguments);document.body.classList.toggle('rs10-nonCalc',t!=='calculate');if(t==='insights')renderAnalytics();if(t==='settings'){renderMaint();renderFixed()}};
+const prevRender=window.render;
+window.render=function(){prevRender.apply(this,arguments);try{renderAlerts();renderAnalytics();checkReminders()}catch(e){console.warn('V10 render',e)}};
+
+/* ---------- init ---------- */
+function init(){
+ const md=el('rs10MDate');if(md&&!md.value)md.value=localDateKey();
+ if(el('rs10SosName'))el('rs10SosName').value=S.sosName||'';if(el('rs10SosPhone'))el('rs10SosPhone').value=S.sosPhone||'';if(el('rs10BreakH'))el('rs10BreakH').value=S.breakHours;if(el('rs10SaveGoal'))el('rs10SaveGoal').value=S.saveGoal||'';
+ renderMaint();renderFixed();renderAlerts();renderAnalytics();
+ setInterval(()=>{try{checkReminders();renderAlerts()}catch(e){}},60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){try{checkReminders();renderAlerts()}catch(e){}}});
+}
+init();
+})();
 
 </script></body></html>
