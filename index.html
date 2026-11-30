@@ -1033,27 +1033,27 @@ async function lookup(d){const k=known(d);if(k){d.name=k;return}
 function closeStop(s,now){const L=S.live;s.t1=now;
  if(s.first){L.baseKm=gpsKm;return}
  if(!L.pend){L.pend=s;return}
- const km=Math.round((s.kmArr-L.baseKm)*100)/100,p=L.pend;L.baseKm=gpsKm;L.pend=null;
- if(km>=0.3){const d={id:String(now)+Math.random(),t:p.t1,wait:Math.round((p.t1-p.t0)/60000),km,lat:p.lat,lon:p.lon,name:''};S.drafts.push(d);lookup(d).then(()=>{save();paint()})}}
+ const p=L.pend,km=Math.round((s.kmArr-L.baseKm)*100)/100,fm0=Math.round((p.kmArr-L.baseKm)*100)/100;L.baseKm=gpsKm;L.pend=null;
+ if(km>=0.3){const d={id:String(now)+Math.random(),t:p.t1,wait:Math.round((p.t1-p.t0)/60000),km,fm:fm0,lm:Math.round((km-fm0)*100)/100,lat:p.lat,lon:p.lon,name:''};S.drafts.push(d);lookup(d).then(()=>{save();paint()})}}
 function tick(){try{
  if(!workStartedAt||typeof gpsLast==='undefined'||!gpsLast){paint();return}
- const L=S.live,now=Date.now(),p={lat:gpsLast.lat,lon:gpsLast.lon};
+ const L=S.live,now=Date.now(),p={lat:gpsLast.lat,lon:gpsLast.lon};if(L.lt&&now-L.lt>600000){L.anchor=null;L.open=null}L.lt=now;
  if(!L.anchor){L.anchor={lat:p.lat,lon:p.lon,t:now,first:true};L.baseKm=gpsKm;L.pend=null;L.open=null;save();paint();return}
- if(dist(L.anchor,p)<=60){if(!L.open&&now-L.anchor.t>=120000)L.open={lat:L.anchor.lat,lon:L.anchor.lon,t0:L.anchor.t,kmArr:gpsKm,first:!!L.anchor.first}}
+ if(dist(L.anchor,p)<=60){if(!L.open&&now-L.anchor.t>=90000)L.open={lat:L.anchor.lat,lon:L.anchor.lon,t0:L.anchor.t,kmArr:gpsKm,first:!!L.anchor.first}}
  else{if(L.open){closeStop(L.open,now);L.open=null}L.anchor={lat:p.lat,lon:p.lon,t:now}}
  save();paint()}catch(e){console.warn('V11 tick',e)}}
 
 /* ---- estimate, review sheet ---- */
-function est(co,km){const prev=app;let r;app=co;try{r=currentRate()}finally{app=prev}
+function est0(co,km){const prev=app;let r;app=co;try{r=currentRate()}finally{app=prev}
  return{gross:km>0?r.base+Math.max(0,km-r.free)*r.rate:0,fuel:km/Math.max(1,numeric('mileage'))*numeric('fuelPrice')}}
 function sheet(h){let m=el('rs11Modal');if(!m){m=document.createElement('div');m.id='rs11Modal';m.innerHTML='<div class="rs11-sheet" id="rs11Sheet"></div>';document.body.appendChild(m)}el('rs11Sheet').innerHTML=h;m.classList.add('show')}
 function closeSheet(){const m=el('rs11Modal');if(m)m.classList.remove('show')}
 function review(){
  const co=S.co||app,ending=!!afterCb;
  const chips=Object.keys(COS).map(c=>`<button class="rs11-chip${c===co?' on':''}" onclick="rs11Co('${c}')">${COS[c]}</button>`).join('');
- const rows=S.drafts.map((d,i)=>{const amt=d.amt!=null?d.amt:Math.round(est(co,d.km).gross),t=new Date(d.t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+ const rows=S.drafts.map((d,i)=>{const amt=d.amt!=null?d.amt:Math.round(est(co,d.km,d).gross),t=new Date(d.t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
   return `<div class="rs11-row"><div style="flex:1"><b>${E(d.name||'ठिकाण (नाव नाही)')}</b><small>${t} • ${d.km.toFixed(1)} KM • थांबा ${d.wait} मि</small><button class="rs11-link" onclick="rs11Name(${i})">नाव बदला</button> <button class="rs11-link" onclick="rs11Del(${i})">हटवा</button></div><div><label class="rs11-lbl">₹ (अंदाजे)</label><input class="rs11-amt" type="number" inputmode="decimal" min="0" value="${amt}" onchange="rs11Amt(${i},this.value)"></div></div>`}).join('');
- sheet(`<h3 style="margin:0 0 4px">${ending?'ड्युटी संपवण्याआधी तपासा':'ओळखलेल्या ऑर्डर्स'}</h3><div class="rs11-sub">GPS ने ${S.drafts.length} ऑर्डर ओळखल्या. कंपनी:</div><div class="rs11-chips">${chips}</div>${rows||'<p class="rs11-sub">अजून ऑर्डर ओळखली गेली नाही.</p>'}<button class="rs11-ok" onclick="rs11Confirm()">${S.drafts.length?'सगळं बरोबर आहे ✓':ending?'ड्युटी संपवा':'बंद करा'}</button><button class="rs11-back" onclick="rs11Back()">${ending?'मागे (ड्युटी चालू ठेवा)':'बंद करा'}</button>`)}
+ sheet(`<h3 style="margin:0 0 4px">${ending?'ड्युटी संपवण्याआधी तपासा':'ओळखलेल्या ऑर्डर्स'}</h3><div class="rs11-sub">GPS ने ${S.drafts.length} ऑर्डर ओळखल्या. कंपनी:</div><div class="rs11-chips">${chips}</div>${chainChips(co)}${rows||'<p class="rs11-sub">अजून ऑर्डर ओळखली गेली नाही.</p>'}<button class="rs11-ok" onclick="rs11Confirm()">${S.drafts.length?'सगळं बरोबर आहे ✓':ending?'ड्युटी संपवा':'बंद करा'}</button><button class="rs11-back" onclick="rs11Back()">${ending?'मागे (ड्युटी चालू ठेवा)':'बंद करा'}</button>`)}
 window.rs11Co=c=>{S.co=c;save();review()};
 window.rs11Amt=(i,v)=>{if(S.drafts[i]){S.drafts[i].amt=num(v);save()}};
 window.rs11Del=i=>{S.drafts.splice(i,1);save();review();paint()};
@@ -1062,7 +1062,7 @@ window.rs11Back=()=>{afterCb=null;closeSheet()};
 window.rs11Open=()=>{afterCb=null;review()};
 window.rs11Confirm=function(){
  const co=S.co||app;
- S.drafts.forEach(d=>{const e=est(co,d.km),gross=d.amt!=null?d.amt:Math.round(e.gross*100)/100,dt=new Date(d.t),now=Date.now();
+ S.drafts.forEach(d=>{const e=est(co,d.km,d),gross=d.amt!=null?d.amt:Math.round(e.gross*100)/100,dt=new Date(d.t),now=Date.now();
   const item={id:crypto.randomUUID?crypto.randomUUID():String(now)+Math.random(),app:co,km:d.km,gross,fuel:e.fuel,net:gross-e.fuel,date:dk(dt),time:dt.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),hour:dt.getHours(),createdAt:now,updatedAt:now,place:d.name||'',auto:true};
   orders.unshift(item);monthlyRecords.push(item);
   if(d.name){const x=S.places.find(p=>dist(p,d)<60);if(x)x.name=d.name;else{S.places.push({lat:d.lat,lon:d.lon,name:d.name});if(S.places.length>300)S.places.shift()}}});
@@ -1077,14 +1077,78 @@ window.rs9StopShift=function(){
 /* ---- home card + simpler layout ---- */
 function paint(){const c=el('rs11Status');if(!c)return;const L=S.live,on=!!workStartedAt;
  c.textContent=!on?(S.drafts.length?S.drafts.length+' ऑर्डर तपासायच्या बाकी आहेत.':'ड्युटी सुरू केल्यावर पिकअप आणि ड्रॉप आपोआप ओळखले जातील.'):'ओळखलेल्या ऑर्डर्स: '+S.drafts.length+(L.pend?' • पिकअप झाला, ड्रॉपची वाट':L.open?' • थांबला आहात…':' • प्रवासात');
- const b=el('rs11Btn');if(b)b.style.display=S.drafts.length?'':'none'}
+ const b=el('rs11Btn');if(b)b.style.display=S.drafts.length?'':'none';
+ const g=el('rs11Gps');if(g){if(!on)g.textContent='';else{const x=(typeof gpsLast!=='undefined')?gpsLast:null,a=x&&x.timestamp?Math.round((Date.now()-x.timestamp)/60000):null;g.textContent=!x?'📍 GPS: अजून लोकेशन मिळालं नाही':a<=2?'📍 GPS: चालू ✓':'📍 GPS: शेवटचं लोकेशन '+a+' मि. पूर्वी (थांबलेले असू शकता)'}}}
 function init(){
  const hero=document.querySelector('section[data-page="calculate"]:not(.card)');
- if(hero&&!el('rs11Card')){const c=document.createElement('section');c.id='rs11Card';c.className='card page-panel';c.setAttribute('data-page','calculate');c.innerHTML='<h2>🤖 ऑटो ऑर्डर ओळख</h2><p class="hint" id="rs11Status"></p><button class="btn soft" id="rs11Btn" onclick="rs11Open()">ओळखलेल्या ऑर्डर्स बघा</button>';hero.after(c)}
+ if(hero&&!el('rs11Card')){const c=document.createElement('section');c.id='rs11Card';c.className='card page-panel';c.setAttribute('data-page','calculate');c.innerHTML='<h2>🤖 ऑटो ऑर्डर ओळख</h2><p class="hint" id="rs11Status"></p><p class="hint" id="rs11Gps"></p><button class="btn soft" id="rs11Btn" onclick="rs11Open()">ओळखलेल्या ऑर्डर्स बघा</button> <button class="btn soft" onclick="rs11Imp()">📷 स्क्रीनशॉट / टेक्स्ट जोडा</button> <button class="btn soft" onclick="rs11Gps()">📍 GPS पुन्हा सुरू करा</button> <button class="btn soft" onclick="rs11Settings()">🔋 अ‍ॅप / बॅटरी सेटिंग</button>';hero.after(c)}
  const man=[...document.querySelectorAll('section.card.page-panel[data-page="calculate"]')].filter(s=>s.id!=='rs11Card');
  if(man.length&&!el('rs11Manual')){const d=document.createElement('details');d.id='rs11Manual';d.className='card page-panel';d.setAttribute('data-page','calculate');d.innerHTML='<summary style="font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center">✍️ हाताने ऑर्डर आणि रेट (गरज असेल तेव्हाच)</summary>';man[0].before(d);man.forEach(s=>d.appendChild(s))}
  try{switchTab(sessionStorage.getItem('rsActiveTab')||'calculate')}catch(e){}
  paint();setInterval(tick,15000);tick()}
+
+/* ---- V11.3: Shadowfax pay estimate (rate card) + earnings-screen import ---- */
+function sfEst(d){const h=new Date(d.t).getHours(),din=h>=19&&h<22,ch=S.chain||'swiggy',fm=d.fm||0,lm=d.lm||0;
+ const base=ch==='swiggy'?(din?32:27):(din?34:29),fmp=Math.min(10,Math.max(0,fm-3)*4);let lmp;
+ if(ch==='swiggy')lmp=Math.max(0,lm-1)*(din?10.5:9);else{const r1=din?9:7.5,r2=din?10:8.5;lmp=Math.min(3,Math.max(0,lm-1))*r1+Math.max(0,lm-4)*r2}
+ return Math.round((base+fmp+lmp)*100)/100}
+function est(co,km,d){const e=est0(co,km);if(co==='shadowfax'&&d&&d.lm!=null)e.gross=sfEst(d);return e}
+function chainChips(co){if(co!=='shadowfax')return'';const c=S.chain||'swiggy';return '<div class="rs11-sub">Shadowfax वरची चेन:</div><div class="rs11-chips">'+['swiggy','zomato'].map(x=>`<button class="rs11-chip${x===c?' on':''}" onclick="rs11Ch('${x}')">${COS[x]}</button>`).join('')+'</div>'}
+window.rs11Ch=c=>{S.chain=c;save();review()};
+const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function parseSF(t){t=String(t||'').replace(/\r/g,'');
+ const parts=t.split(/Order\s*[I1l][dD]\s*[:：]?/);const head=parts[0],blocks=parts.slice(1);
+ const all=[...t.matchAll(/[₹]\s*([\d,]+(?:\.\d+)?)/g)].map(m=>parseFloat(m[1].replace(/,/g,'')));
+ const total=all[0],amts=all.slice(1);
+ const comp=/\bFM\b[\s\S]{0,12}Distance/i.test(head)?'fm':/\bLMs?\b[\s\S]{0,12}Distance/i.test(head)?'lm':/Order\s*Pay/i.test(head)?'base':'other';
+ const dm=head.match(/([A-Za-z]{3})[a-z]*\s+(\d{1,2}),?\s*(\d{4})/),date=dm&&MON[dm[1].toLowerCase()]?[dm[3],String(MON[dm[1].toLowerCase()]).padStart(2,'0'),dm[2].padStart(2,'0')].join('-'):null;
+ const orders=blocks.map((b,i)=>{const id=(b.match(/^\s*(\d{6,})/)||[])[1];if(!id)return null;
+  const tm=b.match(/(\d{1,2}):(\d{2})\s*([AaPp])\.?[Mm]/),ch=(b.match(/Chain\s*[:：]?\s*([A-Za-z]+)/)||[])[1]||'',
+  fm=b.match(/First\s*mile[^\d]{0,20}([\d.]+)\s*km/i),lm=b.match(/Last\s*mile[^\d]{0,20}([\d.]+)\s*km/i);
+  const hr=tm?+tm[1]%12+(/p/i.test(tm[3])?12:0):null;
+  return{id,chain:ch.toLowerCase(),hr,mi:tm?+tm[2]:0,fm:fm?parseFloat(fm[1]):null,lm:lm?parseFloat(lm[1]):null,amt:amts[i]}}).filter(Boolean);
+ if(orders.length===1&&!orders[0].amt&&total>0)orders[0].amt=total;
+ const sum=orders.reduce((a,o)=>a+(o.amt||0),0),ok=total!=null&&orders.length&&orders.length<=amts.length&&Math.abs(sum-total)<0.06;
+ return{comp,date,total,orders,ok}}
+window.rs11SF={parse:parseSF,est:sfEst};
+let IMP={};
+function impAdd(p){p.orders.forEach(o=>{const x=IMP[o.id]||(IMP[o.id]={id:o.id,date:p.date,parts:{}});
+ x.date=x.date||p.date;if(o.chain)x.chain=o.chain;if(o.hr!=null){x.hr=o.hr;x.mi=o.mi}if(o.fm!=null)x.fm=o.fm;if(o.lm!=null)x.lm=o.lm;x.parts[p.comp]=o.amt||0})}
+const impTot=x=>Object.values(x.parts).reduce((a,b)=>a+b,0);
+function impView(msg){const ids=Object.keys(IMP);
+ const rows=ids.map(id=>{const x=IMP[id],miss=[];if(x.parts.base==null)miss.push('बेस');if((x.fm||0)>3&&x.parts.fm==null)miss.push('FM');if((x.lm||0)>1&&x.parts.lm==null)miss.push('LM');
+  return `<div class="rs11-row"><div style="flex:1"><b>${E(COS[x.chain]||x.chain||'?')} • …${id.slice(-4)}</b><small>${x.date||'?'} • ${Math.round(((x.fm||0)+(x.lm||0))*100)/100} KM${miss.length?' • ⚠ बाकी: '+miss.join(', '):''}</small></div><b style="color:#F5A623">₹${impTot(x).toFixed(2)}</b></div>`}).join('');
+ sheet(`<h3 style="margin:0 0 4px">Shadowfax कमाई जोडा</h3><div class="rs11-sub">Shadowfax चे Details स्क्रीन (Order Pay, FM Distance Pay, LM Distance Pay) एक-एक करून paste करा. स्क्रीनवरचा मजकूर फोनच्या "Text काढा / Lens → Copy text" ने कॉपी करता येतो.</div><textarea id="rs11T" rows="5" style="width:100%;box-sizing:border-box;border-radius:12px;background:#18232F;color:#EAF1F5;border:1px solid #2A3846;padding:8px" placeholder="इथे paste करा"></textarea><button class="rs11-ok" style="background:#F5A623;color:#1A1200;min-height:48px;font-size:16px" onclick="rs11Parse()">वाचा</button>${msg?`<div class="rs11-sub" style="margin-top:6px">${msg}</div>`:''}${rows}${ids.length?'<label class="rs11-sub" style="display:block;margin:8px 0"><input type="checkbox" id="rs11Del" checked> त्या दिवसाच्या GPS ने ओळखलेल्या ऑर्डर्स हटवून हे वापरा</label><button class="rs11-ok" onclick="rs11ImpOk()">ऑर्डर्स जोडा ✓</button>':''}<button class="rs11-back" onclick="rs11Back()">बंद करा</button>`)}
+window.rs11Imp=()=>{afterCb=null;impView('')};
+window.rs11Parse=()=>{const p=parseSF((el('rs11T')||{}).value);if(!p.orders.length){impView('⚠ ऑर्डर सापडल्या नाहीत. Details स्क्रीनचा मजकूर आहे का तपासा.');return}
+ impAdd(p);impView('✓ '+p.orders.length+' ऑर्डर वाचल्या ('+{base:'बेस पे',fm:'FM पे',lm:'LM पे',other:'इतर'}[p.comp]+')'+(p.ok?'':' • ⚠ बेरीज स्क्रीनच्या एकूण रकमेशी जुळली नाही, रकमा तपासा'))};
+window.rs11ImpOk=()=>{const del=!!(el('rs11Del')&&el('rs11Del').checked),dates={};let n=0;
+ Object.values(IMP).forEach(x=>{if(!x.date||x.hr==null||orders.some(o=>o.oid===x.id))return;const g=impTot(x),km=Math.round(((x.fm||0)+(x.lm||0))*100)/100,fuel=km/Math.max(1,numeric('mileage'))*numeric('fuelPrice');
+  const [y,m,d]=x.date.split('-').map(Number),ts=new Date(y,m-1,d,x.hr,x.mi).getTime(),now=Date.now();dates[x.date]=1;
+  const item={id:crypto.randomUUID?crypto.randomUUID():String(now)+Math.random(),app:'shadowfax',km,gross:g,fuel,net:g-fuel,date:x.date,time:new Date(ts).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),hour:x.hr,createdAt:ts,updatedAt:now,place:COS[x.chain]||x.chain||'',oid:x.id,chain:x.chain||'',src:'sf'};
+  orders.unshift(item);monthlyRecords.push(item);n++});
+ if(del){const gone=o=>o.auto&&dates[o.date];for(let i=orders.length-1;i>=0;i--)if(gone(orders[i]))orders.splice(i,1);for(let i=monthlyRecords.length-1;i>=0;i--)if(gone(monthlyRecords[i]))monthlyRecords.splice(i,1)}
+ IMP={};try{persist();render()}catch(e){}closeSheet();alert(n+' ऑर्डर जोडल्या.')};
 init();
+})();
+</script>
+<script>
+/* V11.1: language is now remembered + many more English strings */
+(function(){
+ Object.assign(translations.en,{"हिशोब": "Accounts", "रिपोर्ट": "Reports", "सहाय्यक": "Assistant", "सेटिंग": "Settings", "आजचा परफॉर्मन्स": "Today's Performance", "आजची अंदाजे निव्वळ कमाई • ऑर्डर आणि नोंदवलेल्या खर्चावर आधारित": "Today's estimated net earnings • based on orders and logged expenses", "नेट / तास": "Net / hour", "ड्युटी सुरू करण्यासाठी एकदाच बटण दाबा. GPS परवानगी मागितल्यास Allow करा.": "Press the button once to start duty. Tap Allow if GPS permission is requested.", "＋ ऑर्डर / खर्च": "＋ Order / Expense", "▥ रिपोर्ट": "▥ Report", "🆘 SOS — मदत पाठवा": "🆘 SOS — Send help", "🎯 आजचे लक्ष्य": "🎯 Today's goal", "ऑर्डर्स जोडताच तुमच्या कामाच्या डेटावर आधारित सूचना येथे दिसतील.": "Tips based on your work data will appear here once you add orders.", "Zomato चे अचूक प्रति KM दर तुमच्या स्क्रीनशॉटमधून स्पष्ट होत नाहीत; हे बदलता येणारे नमुना दर आहेत.": "Exact Zomato per-KM rates are not clear from your screenshot; these are editable sample rates.", "Shadowfax चे दर नमुना आहेत. तुमच्या Shadowfax ऑर्डर पेमेंटप्रमाणे बदला.": "Shadowfax rates are samples. Change them to match your Shadowfax order payments.", "4 ऑर्डर्स पूर्ण करा": "Complete 4 orders", "तुमच्या शेअर केलेल्या ऑफर स्क्रीनशॉटमधील टप्पे. पात्रता/लॉगिन/ऑर्डर अटी लागू.": "Slabs from your shared offer screenshot. Eligibility/login/order conditions apply.", "पेट्रोल + इतर खर्च": "Petrol + other expenses", "दैनिक लक्ष्य सेट करा.": "Set your daily goal.", "खर्च नोंदवा": "Log expense", "खर्चाचा प्रकार": "Expense type", "पेट्रोल": "Petrol", "सर्व्हिस / दुरुस्ती": "Service / repair", "टोल / पार्किंग": "Toll / parking", "जेवण": "Food", "इतर": "Other", "रक्कम (₹)": "Amount (₹)", "टीप (ऐच्छिक)": "Note (optional)", "＋ खर्च सेव्ह करा": "＋ Save expense", "आजचा नोंदवलेला खर्च": "Today's logged expense", "खर्च नोंदी": "Expense entries", "खर्चानंतर नफा": "Profit after expenses", "CSV रिपोर्ट": "CSV report", "Excel रिपोर्ट": "Excel report", "PDF रिपोर्ट": "PDF report", "Backup घ्या": "Take backup", "Backup Restore निवडा": "Choose backup to restore", "कमाईचे विश्लेषण": "Earnings analysis", "शेवटचे 7 दिवस": "Last 7 days", "या महिन्याचे": "This month", "काम केलेले दिवस": "Days worked", "निव्वळ / KM": "Net / KM", "निव्वळ / ऑर्डर": "Net / order", "सरासरी / दिवस": "Average / day", "ठरलेले खर्च (प्रमाणात)": "Fixed costs (prorated)", "कंपनीनुसार निव्वळ कमाई": "Net earnings by company", "वारानुसार निव्वळ कमाई": "Net earnings by weekday", "कामाचे तास आणि Break Timer": "Work hours & Break Timer", "कामाचे तास": "Work hours", "ब्रेक वेळ": "Break time", "निव्वळ / कामाचा तास": "Net / work hour", "▶ काम सुरू": "▶ Start work", "ब्रेक सुरू": "Start break", "↩️ ब्रेक संपवा": "↩️ End break", "■ शिफ्ट थांबवा": "■ Stop shift", "कामाचा टाइमर सुरू केलेला नाही.": "Work timer has not been started.", "टाइमर बंद केल्यावर वेळ सेव्ह होतो. फोन रीस्टार्ट झाला तरी सेव्ह केलेली वेळ पुन्हा मिळते.": "Time is saved when the timer stops. Saved time is restored even after a phone restart.", "नमस्कार रायडर! 👋": "Hello Rider! 👋", "उदा. “आजची कमाई किती?”, “पेट्रोल खर्च किती?”, “कंपनी तुलना दाखव”.": "e.g. “How much did I earn today?”, “What is my petrol expense?”, “Show company comparison”.", "तुमचा प्रश्न": "Your question", "विचारा": "Ask", "बोलून विचारा": "Ask by voice", "चॅट साफ करा": "Clear chat", "चॅट बॅकअप": "Chat backup", "आजचा रिपोर्ट शेअर करा": "Share today's report", "आजची कमाई": "Today's earnings", "निव्वळ नफा": "Net profit", "कंपनी तुलना": "Company comparison", "मासिक रिपोर्ट": "Monthly report", "कंपनीनुसार आजची तुलना": "Today's comparison by company", "🔧 गाडी देखभाल रिमाइंडर": "🔧 Vehicle maintenance reminders", "काय करायचे": "What to do", "ऑइल चेंज": "Oil change", "जनरल सर्व्हिस": "General service", "चेन साफ / ऑइलिंग": "Chain clean / oiling", "टायर तपासणी": "Tyre check", "इन्शुरन्स रिन्यूअल": "Insurance renewal", "दर किती KM": "Every how many KM", "किंवा दर किती दिवस": "Or every how many days", "शेवटचे केल्याची तारीख": "Date last done", "＋ रिमाइंडर जोडा": "＋ Add reminder", "📅 ठरलेले मासिक खर्च": "📅 Fixed monthly expenses", "नाव": "Name", "रक्कम ₹ / महिना": "Amount ₹ / month", "＋ खर्च जोडा": "＋ Add expense", "मासिक निव्वळ बचत/कमाईचे लक्ष्य ₹": "Monthly net savings/earnings goal ₹", "🆘 SOS आणि Break सूचना": "🆘 SOS & Break alerts", "आणीबाणी संपर्काचे नाव": "Emergency contact name", "मोबाईल नंबर": "Mobile number", "सलग किती तासांनी Break ची आठवण (0 = बंद)": "Break reminder after how many continuous hours (0 = off)", "सेव्ह करा": "Save", "SOS दाबल्यावर तुमचे लोकेशन असलेला मेसेज तुम्ही निवडलेल्या अॅपमधून (WhatsApp / SMS) पाठवता येतो.": "When you press SOS, a message with your location can be sent via the app you choose (WhatsApp / SMS).", "Rider नाव / ओळख": "Rider name / ID", "PIN बदला": "Change PIN", "आता लॉक करा": "Lock now", "PIN लॉक स्थिती तपासत आहे…": "Checking PIN lock status…", "दैनिक लक्ष्य पूर्ण झाल्यावर ब्राउझर सूचना पाठवण्याची परवानगी द्या.": "Allow browser notifications when the daily goal is reached.", "सूचना सुरू करा": "Enable notifications", "App सेटिंग आणि GPS": "App settings & GPS", "GPS वापरण्यासाठी Location परवानगी द्या. HTTPS किंवा localhost आवश्यक असू शकते.": "Allow Location permission to use GPS. HTTPS or localhost may be required.", "GPS बंद आहे • 0.00 KM": "GPS is off • 0.00 KM", "▶ GPS सुरू": "▶ Start GPS", "■ GPS थांबवा": "■ Stop GPS", "GPS KM वापरा": "Use GPS KM", "GPS रीसेट": "Reset GPS", "लोकेशन उपलब्ध नाही.": "Location not available.", "सरासरी पे / ऑर्डर": "Average pay / order", "सर्वाधिक निव्वळ कमाईची कंपनी": "Company with highest net earnings", "चांगली कमाईचा तास": "Best earning hour", "नोंदींवर आधारित अंदाज; अधिक ऑर्डर्सनंतर तुलना अधिक उपयुक्त होईल.": "Estimate based on your records; comparison becomes more useful with more orders.", "मासिक कमाईचा ग्राफ": "Monthly earnings graph", "या महिन्यातील ऑर्डर कमाई": "This month's order earnings", "या महिन्यातील ऑर्डर": "This month's orders", "एकूण ऑर्डर पे": "Total order pay", "रायडर PIN लॉक": "Rider PIN lock", "तुमचा स्थानिक डेटा सुरक्षित ठेवण्यासाठी PIN सेट करा.": "Set a PIN to keep your local data safe.", "PIN सेट करा": "Set PIN", "रद्द करा": "Cancel", "🤖 ऑटो ऑर्डर ओळख": "🤖 Auto Order Detection", "ओळखलेल्या ऑर्डर्स बघा": "View detected orders", "✍️ हाताने ऑर्डर आणि रेट (गरज असेल तेव्हाच)": "✍️ Manual orders & rates (only when needed)"});
+ const ps=window.setLanguage;
+ window.setLanguage=function(l){try{localStorage.setItem('rsLang',l)}catch(e){}return ps.apply(this,arguments)};
+ let sv=null;try{sv=localStorage.getItem('rsLang')}catch(e){}
+ if(sv&&sv!=='mr'&&translations[sv])ps(sv);
+})();
+</script>
+<script>
+/* V11.2: auto-resume GPS after the app was killed/reopened on duty */
+(function(){let tries=0,last=0;
+ function ensure(){try{if(!workStartedAt)return;if(typeof gpsLast!=='undefined'&&gpsLast)return;const now=Date.now();if(now-last<40000||tries>=4)return;last=now;tries++;window.startGPS()}catch(e){console.warn('V11.2 ensure',e)}}
+ window.rs11Gps=function(){tries=0;last=0;try{window.startGPS()}catch(e){alert('GPS सुरू करता आला नाही: '+e.message)}};
+ window.rs11Settings=function(){try{const p=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.BackgroundGeolocation;if(p&&p.openSettings){p.openSettings();return}}catch(e){}alert('फोन Settings → Apps → Rider Saathi → Battery → Unrestricted निवडा आणि Location = Allow all the time ठेवा.')};
+ setTimeout(ensure,2500);setInterval(ensure,30000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){tries=0;last=0;setTimeout(ensure,800)}});
 })();
 </script></body></html>
