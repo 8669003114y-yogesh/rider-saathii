@@ -1098,7 +1098,7 @@ window.rs11Ch=c=>{S.chain=c;save();review()};
 const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
 function parseSF(t){t=String(t||'').replace(/\r/g,'');
  const parts=t.split(/Order\s*[I1l][dD]\s*[:：]?/);const head=parts[0],blocks=parts.slice(1);
- const all=[...t.matchAll(/[₹]\s*([\d,]+(?:\.\d+)?)/g)].map(m=>parseFloat(m[1].replace(/,/g,'')));
+ const all=[...t.matchAll(/(?<![\d.])(\d{1,5}\.\d{1,2})(?!\d)(?!\s*k)/gi)].map(m=>parseFloat(m[1]));
  const total=all[0],amts=all.slice(1);
  const comp=/\bFM\b[\s\S]{0,12}Distance/i.test(head)?'fm':/\bLMs?\b[\s\S]{0,12}Distance/i.test(head)?'lm':/Order\s*Pay/i.test(head)?'base':'other';
  const dm=head.match(/([A-Za-z]{3})[a-z]*\s+(\d{1,2}),?\s*(\d{4})/),date=dm&&MON[dm[1].toLowerCase()]?[dm[3],String(MON[dm[1].toLowerCase()]).padStart(2,'0'),dm[2].padStart(2,'0')].join('-'):null;
@@ -1116,9 +1116,23 @@ function impAdd(p){p.orders.forEach(o=>{const x=IMP[o.id]||(IMP[o.id]={id:o.id,d
  x.date=x.date||p.date;if(o.chain)x.chain=o.chain;if(o.hr!=null){x.hr=o.hr;x.mi=o.mi}if(o.fm!=null)x.fm=o.fm;if(o.lm!=null)x.lm=o.lm;x.parts[p.comp]=o.amt||0})}
 const impTot=x=>Object.values(x.parts).reduce((a,b)=>a+b,0);
 function impView(msg){const ids=Object.keys(IMP);
- const rows=ids.map(id=>{const x=IMP[id],miss=[];if(x.parts.base==null)miss.push('बेस');if((x.fm||0)>3&&x.parts.fm==null)miss.push('FM');if((x.lm||0)>1&&x.parts.lm==null)miss.push('LM');
-  return `<div class="rs11-row"><div style="flex:1"><b>${E(COS[x.chain]||x.chain||'?')} • …${id.slice(-4)}</b><small>${x.date||'?'} • ${Math.round(((x.fm||0)+(x.lm||0))*100)/100} KM${miss.length?' • ⚠ बाकी: '+miss.join(', '):''}</small></div><b style="color:#F5A623">₹${impTot(x).toFixed(2)}</b></div>`}).join('');
- sheet(`<h3 style="margin:0 0 4px">Shadowfax कमाई जोडा</h3><div class="rs11-sub">Shadowfax चे Details स्क्रीन (Order Pay, FM Distance Pay, LM Distance Pay) एक-एक करून paste करा. स्क्रीनवरचा मजकूर फोनच्या "Text काढा / Lens → Copy text" ने कॉपी करता येतो.</div><textarea id="rs11T" rows="5" style="width:100%;box-sizing:border-box;border-radius:12px;background:#18232F;color:#EAF1F5;border:1px solid #2A3846;padding:8px" placeholder="इथे paste करा"></textarea><button class="rs11-ok" style="background:#F5A623;color:#1A1200;min-height:48px;font-size:16px" onclick="rs11Parse()">वाचा</button>${msg?`<div class="rs11-sub" style="margin-top:6px">${msg}</div>`:''}${rows}${ids.length?'<label class="rs11-sub" style="display:block;margin:8px 0"><input type="checkbox" id="rs11Del" checked> त्या दिवसाच्या GPS ने ओळखलेल्या ऑर्डर्स हटवून हे वापरा</label><button class="rs11-ok" onclick="rs11ImpOk()">ऑर्डर्स जोडा ✓</button>':''}<button class="rs11-back" onclick="rs11Back()">बंद करा</button>`)}
+ const rows=ids.map(id=>{const x=IMP[id],miss=[];if(x.parts.edit==null){if(x.parts.base==null)miss.push('बेस');if((x.fm||0)>3&&x.parts.fm==null)miss.push('FM');if((x.lm||0)>1&&x.parts.lm==null)miss.push('LM')}
+  return `<div class="rs11-row" onclick="rs11ImpEdit('${id}')"><div style="flex:1"><b>${E(COS[x.chain]||x.chain||'?')} • …${id.slice(-4)}</b><small>${x.date||'?'} • ${Math.round(((x.fm||0)+(x.lm||0))*100)/100} KM${miss.length?' • ⚠ बाकी: '+miss.join(', '):''}</small></div><b style="color:#F5A623">₹${impTot(x).toFixed(2)}</b></div>`}).join('');
+ sheet(`<h3 style="margin:0 0 4px">Shadowfax कमाई जोडा</h3><div class="rs11-sub">Shadowfax चे Details स्क्रीनशॉट (Order Pay, FM Distance Pay, LM Distance Pay) निवडा. अ‍ॅप फोनवरच वाचतो. रकमेवर टॅप करून ती बदलता येते.</div><input type="file" id="rs11F" accept="image/*" multiple style="display:none" onchange="rs11Pick(this)"><button class="rs11-ok" style="background:#2FD08A;margin:0 0 10px" onclick="document.getElementById('rs11F').click()">📷 स्क्रीनशॉट निवडा</button><div class="rs11-sub">किंवा वाचलेला टेक्स्ट paste करा:</div><textarea id="rs11T" rows="5" style="width:100%;box-sizing:border-box;border-radius:12px;background:#18232F;color:#EAF1F5;border:1px solid #2A3846;padding:8px" placeholder="टेक्स्ट इथे paste करा"></textarea><button class="rs11-ok" style="background:#F5A623;color:#1A1200;min-height:48px;font-size:16px" onclick="rs11Parse()">वाचा</button>${msg?`<div class="rs11-sub" style="margin-top:6px">${msg}</div>`:''}${rows}${ids.length?'<label class="rs11-sub" style="display:block;margin:8px 0"><input type="checkbox" id="rs11Del" checked> त्या दिवसाच्या GPS ने ओळखलेल्या ऑर्डर्स हटवून हे वापरा</label><button class="rs11-ok" onclick="rs11ImpOk()">ऑर्डर्स जोडा ✓</button>':''}<button class="rs11-back" onclick="rs11Back()">बंद करा</button>`)}
+
+let OCR=null;
+async function ocrWorker(){if(OCR)return OCR;
+ if(!window.Tesseract)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='tess/tesseract.min.js';s.onload=ok;s.onerror=()=>no(new Error('OCR फाईल्स या APK मध्ये नाहीत'));document.head.appendChild(s)});
+ const u=p=>new URL(p,location.href).href.replace(/\/$/,'');
+ OCR=await Tesseract.createWorker('eng',1,{workerPath:u('tess/worker.min.js'),corePath:u('tess'),langPath:u('tess')});return OCR}
+window.rs11Pick=async inp=>{const fs=[...(inp.files||[])];if(!fs.length)return;let ok=0,msg='';
+ try{const w=await ocrWorker();
+  for(let i=0;i<fs.length;i++){impView('वाचत आहे '+(i+1)+'/'+fs.length+'… (थोडा वेळ लागतो)');
+   const r=await w.recognize(fs[i]),p=parseSF(r.data.text);
+   if(p.orders.length){impAdd(p);ok++;if(!p.ok)msg+=' ⚠ स्क्रीन '+(i+1)+' ची बेरीज जुळली नाही, रकमा तपासा.'}else msg+=' ✗ स्क्रीन '+(i+1)+' मध्ये ऑर्डर सापडल्या नाहीत.'}
+ }catch(e){OCR=null;msg=' ⚠ फोटो वाचता आला नाही: '+((e&&e.message)||e)+'. टेक्स्ट paste पद्धत वापरा.'}
+ impView((ok?'✓ '+ok+' स्क्रीन वाचले.':'')+msg)};
+window.rs11ImpEdit=id=>{const x=IMP[id];if(!x)return;const v=prompt('या ऑर्डरची एकूण रक्कम ₹',impTot(x).toFixed(2));if(v===null)return;const n=parseFloat(v);if(Number.isFinite(n)&&n>=0){x.parts={edit:n};impView('✓ रक्कम बदलली')}};
 window.rs11Imp=()=>{afterCb=null;impView('')};
 window.rs11Parse=()=>{const p=parseSF((el('rs11T')||{}).value);if(!p.orders.length){impView('⚠ ऑर्डर सापडल्या नाहीत. Details स्क्रीनचा मजकूर आहे का तपासा.');return}
  impAdd(p);impView('✓ '+p.orders.length+' ऑर्डर वाचल्या ('+{base:'बेस पे',fm:'FM पे',lm:'LM पे',other:'इतर'}[p.comp]+')'+(p.ok?'':' • ⚠ बेरीज स्क्रीनच्या एकूण रकमेशी जुळली नाही, रकमा तपासा'))};
