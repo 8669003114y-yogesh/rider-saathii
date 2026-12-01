@@ -1,8 +1,8 @@
 {
-  "name": "rider-saathi-pro",
-  "version": "3.0.0",
+  "name": "rider-hishob",
+  "version": "4.0.0",
   "private": true,
-  "description": "Rider Saathi Pro - Android app (Capacitor)",
+  "description": "Rider Hishob + Saathi - Android app (Capacitor)",
   "dependencies": {
     "@capacitor-community/background-geolocation": "^1.2.0",
     "@capacitor/android": "^6.2.0",

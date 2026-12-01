@@ -1,8 +1,8 @@
 {
   "appId": "com.ridersaathi.pro",
-  "appName": "Rider Saathi",
+  "appName": "रायडर हिशोब",
   "webDir": "www",
-  "backgroundColor": "#080f14",
+  "backgroundColor": "#0f1114",
   "android": {
     "allowMixedContent": false
   }
