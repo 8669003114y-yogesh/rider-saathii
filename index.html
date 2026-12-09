@@ -554,12 +554,12 @@ function nearby(q){const go=(a,b)=>window.open(`https://www.google.com/maps/sear
 function bNear(){return `<div class="card"><h2>📍 जवळचे शोधा (GPS)</h2><p class="mut">तुमच्या सध्याच्या लोकेशनवरून Google Maps मध्ये उघडते. स्वस्त पंप ओळखण्यासाठी नकाशावरील रेटिंग आणि रिव्ह्यू बघा.</p>${[['⛽','petrol pump','जवळचा पेट्रोल पंप'],['🛞','puncture repair shop','पंक्चर शॉप'],['🔧','two wheeler garage','बाईक गॅरेज'],['🏧','ATM','ATM'],['🍽','restaurant','रेस्टॉरंट']].map(x=>`<button class="btn ghost" onclick="nearby('${x[1]}')">${x[0]} ${x[2]}</button>`).join('')}</div>`}
 
 /* ================= SETTINGS / LOCK / SOS / LANG ================= */
-const NAV=[['duty','🏍','ड्युटी'],['ord','🧾','ऑर्डर'],['exp','💸','खर्च'],['more','⋯','अधिक']];
+const NAV=[['duty','🏍','ड्युटी'],['exp','💸','खर्च'],['more','⋯','अधिक']];
 function render(){ensureCash();autoSnap();const hd=$('#hd');if(hd)hd.textContent=new Date().toLocaleDateString({mr:'mr-IN',hi:'hi-IN',en:'en-IN'}[S.set.lang||'mr'],{weekday:'long',day:'numeric',month:'short'})+(navigator.onLine?'':' • 📴 ऑफलाइन');
   $('#nav').innerHTML=NAV.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="tab='${t[0]}';manualT=false;render();scrollTo(0,0)"><i>${t[1]}</i>${t[2]}</button>`).join('');
   $('#main').innerHTML=({duty:vDuty,ord:vOrders,exp:vExp,rep:vRep,bike:vBike,set:vSet,more:vMore})[tab]();
   if(tab==='duty')updLive();if(tab==='exp'&&xs==='p')loadThumbs();if(tab==='rep'&&rs==='k')calc();if(tab==='ord')loadObills();if(tab==='set')fillSnaps();if(tab==='bike'){loadBills();if(bs==='m'&&!window._sg)capGps()}document.getElementById('fab').style.display=(tab==='duty'||tab==='ord')?'block':'none';applyLang()}
-function vMore(){return `<div class="card"><h2>⋯ अधिक</h2><button class="btn ghost" onclick="tab='rep';render()">📊 रिपोर्ट</button><button class="btn ghost" onclick="tab='bike';render()">🔧 बाईक / सर्व्हिस</button><button class="btn ghost" onclick="tab='set';render()">⚙ सेटिंग</button></div>`}
+function vMore(){return `<div class="card"><h2>⋯ अधिक</h2><button class="btn ghost" onclick="openMonthCalc()">🧮 महिन्याचा अंदाज</button><button class="btn ghost" onclick="tab='ord';render()">🧾 ऑर्डर्स यादी</button><button class="btn ghost" onclick="tab='rep';render()">📊 रिपोर्ट</button><button class="btn ghost" onclick="tab='bike';render()">🔧 बाईक / सर्व्हिस</button><button class="btn ghost" onclick="tab='set';render()">⚙ सेटिंग</button></div>`}
 function openSettings(){tab='set';render()}
 function openModal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on');applyLang()}
 
@@ -1493,6 +1493,42 @@ function tireCard(){const last=S.set.tireDate,days=last?Math.floor((Date.now()-n
  return `<div class="card"><h3>🛞 टायर प्रेशर</h3><p class="mut">${last?'शेवटचं तपासलं: '+days+' दिवसांपूर्वी':'अजून नोंद नाही'}${days>=7?' • तपासायची वेळ झाली आहे':''}</p><button class="btn ghost" onclick="S.set.tireDate=new Date().toISOString();save();render();toast('नोंद झाली')">✓ आज तपासलं</button></div>`}
 
 window.v4T2={v4Idle,tireCard};
+})();
+
+
+/* ===== रायडर हिशोब V4.10 — महिन्याचा अंदाज कॅल्क्युलेटर ===== */
+(function(){'use strict';
+const R2=v=>Math.round(v*100)/100;
+function avgRecent(arr,key,n){const r=arr.slice(0,n).filter(x=>x[key]>0);return r.length?R2(sum(r,key)/r.length):0}
+function avgSvcMonthly(){if(!S.svcs.length)return 0;const s=[...S.svcs].sort((a,b)=>a.date<b.date?1:-1),span=(new Date(s[0].date)-new Date(s[s.length-1].date))/864e5/30;return span>=1?R2(sum(s,'cost')/span):0}
+function mcInputs(){const o=S.orders.slice(0,30),earnPT=avgRecent(o,'earn',30)||50,kmPT=avgRecent(o,'km',30)||3,mil=num(S.set.mil)||calcMil()||45,price=num(S.set.price)||105,maint=avgSvcMonthly();
+ return{earnPT,kmPT,mil,price,maint}}
+window.openMonthCalc=function(){const d=mcInputs();
+ openModal(`<h2>🧮 महिन्याचा अंदाज</h2><p class="mut">रोज किती ट्रिप मारलं तर महिन्याला गाडीचा खर्च वजा जाता किती उरतील, ते बघा. आकडे तुमच्या आधीच्या नोंदींवरून आपोआप भरले आहेत — हवे तसे बदला.</p>
+  <label>रोज सरासरी किती ट्रिप</label><input id="mcT" type="number" inputmode="numeric" value="25">
+  <label>महिन्यात किती दिवस काम</label><input id="mcD" type="number" inputmode="numeric" value="26">
+  <div class="two"><div><label>प्रति ट्रिप सरासरी कमाई ₹</label><input id="mcE" type="number" inputmode="decimal" value="${d.earnPT}"></div><div><label>प्रति ट्रिप सरासरी KM</label><input id="mcK" type="number" inputmode="decimal" value="${d.kmPT}"></div></div>
+  <div class="two"><div><label>गाडीचं मायलेज (km/लि)</label><input id="mcM" type="number" inputmode="decimal" value="${d.mil}"></div><div><label>पेट्रोल दर ₹/लि</label><input id="mcP" type="number" inputmode="decimal" value="${d.price}"></div></div>
+  <label>महिन्याचा मेंटेनन्स अंदाज ₹ <small>(सर्व्हिस, टायर, दुरुस्ती)</small></label><input id="mcS" type="number" inputmode="decimal" value="${d.maint}">
+  <button class="btn big" onclick="calcMonth()">काढा</button><div id="mcOut"></div>
+  <hr><h3>किंवा उलटं विचारा</h3><p class="mut">महिन्याला हातात किती हवेत ते सांगा, किती ट्रिप लागतील ते अ‍ॅप सांगेल.</p>
+  <label>मला महिन्याला हातात किती हवेत ₹</label><input id="mcGoal" type="number" inputmode="decimal" placeholder="उदा. 25000">
+  <button class="btn ghost" onclick="reverseCalc()">किती ट्रिप लागतील?</button><div id="mcRevOut"></div>
+  <button class="btn ghost" onclick="closeModal()">बंद करा</button>`)};
+window.reverseCalc=function(){const g=id=>num((document.getElementById(id)||{}).value);
+ const goal=g('mcGoal'),days=Math.max(1,g('mcD')),earnPT=g('mcE'),kmPT=g('mcK'),mil=Math.max(1,g('mcM')),price=g('mcP'),maint=g('mcS');
+ const fuelPerTrip=kmPT/mil*price,netPerTrip=earnPT-fuelPerTrip;
+ const out=document.getElementById('mcRevOut');
+ if(netPerTrip<=0){out.innerHTML=`<p style="color:var(--red)">प्रति ट्रिप खर्चच कमाईपेक्षा जास्त आहे — प्रति ट्रिप कमाई किंवा KM आकडे तपासा.</p>`;return}
+ const neededTotal=(goal+maint)/netPerTrip,perDay=neededTotal/days;
+ const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`;
+ out.innerHTML=`<div class="card">${row('महिन्याला एकूण ट्रिप लागतील',Math.ceil(neededTotal))}${row('म्हणजे रोज सरासरी',Math.ceil(perDay)+' ट्रिप')}<div class="mut">प्रति ट्रिप निव्वळ ₹${R2(netPerTrip)} धरून (कमाई वजा पेट्रोल)</div></div>`};
+window.calcMonth=function(){const g=id=>num((document.getElementById(id)||{}).value);
+ const trips=g('mcT'),days=g('mcD'),earnPT=g('mcE'),kmPT=g('mcK'),mil=Math.max(1,g('mcM')),price=g('mcP'),maint=g('mcS');
+ const totTrips=R2(trips*days),gross=R2(totTrips*earnPT),km=R2(totTrips*kmPT),fuel=R2(km/mil*price),net=R2(gross-fuel-maint);
+ const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`;
+ document.getElementById('mcOut').innerHTML=`<div class="card">${row('एकूण ट्रिप्स (महिना)',totTrips)}${row('एकूण ढोबळ कमाई',inr(gross))}${row('एकूण KM',km+' km')}${row('पेट्रोल खर्च',inr(fuel))}${row('मेंटेनन्स खर्च',inr(maint))}<hr>${row('महिन्याला हातात उरतील',inr(net))}<div class="mut">रोज अंदाजे ${inr(R2(net/Math.max(1,days)))}</div></div>`};
+window._mc={mcInputs,avgSvcMonthly};
 })();
 </script>
 </body>
